@@ -1,0 +1,75 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>OutilsConsole</name>
+    </assembly>
+    <members>
+        <member name="T:OutilsConsole.EcranChat">
+             <summary>
+             Console découpée en deux zones :
+               - en haut : un bandeau de titre et une ligne de SAISIE ;
+               - en bas  : une zone d'AFFICHAGE des messages, qui défile (les plus récents en bas).
+            
+             Les méthodes Afficher... peuvent être appelées depuis N'IMPORTE QUELLE tâche ou thread,
+             même pendant que l'utilisateur tape : la ligne de saisie n'est pas abîmée.
+            
+             Exemple :
+               using (EcranChat ecran = new EcranChat("Mon chat"))
+               {
+                   Task.Run(() => ecran.Afficher("Message venu d'une autre tâche"));
+                   string ligne = ecran.LireLigne("> ");   // null si l'utilisateur fait Ctrl+C
+               }
+             </summary>
+        </member>
+        <member name="M:OutilsConsole.EcranChat.#ctor(System.String)">
+            <summary>Crée l'écran (efface la console et dessine les deux zones)</summary>
+        </member>
+        <member name="P:OutilsConsole.EcranChat.Titre">
+            <summary>Texte du bandeau, à gauche</summary>
+        </member>
+        <member name="P:OutilsConsole.EcranChat.SousTitre">
+            <summary>Texte du bandeau, à droite (par exemple "alice @ 127.0.0.1:5000")</summary>
+        </member>
+        <member name="P:OutilsConsole.EcranChat.AfficherHeure">
+            <summary>Affiche l'heure devant chaque message (vrai par défaut)</summary>
+        </member>
+        <member name="M:OutilsConsole.EcranChat.Afficher(System.String,System.ConsoleColor)">
+            <summary>Ajoute un message en bas de la zone d'affichage</summary>
+        </member>
+        <member name="M:OutilsConsole.EcranChat.AfficherInfo(System.String)">
+            <summary>Message d'information (gris foncé)</summary>
+        </member>
+        <member name="M:OutilsConsole.EcranChat.AfficherErreur(System.String)">
+            <summary>Message d'erreur (rouge)</summary>
+        </member>
+        <member name="M:OutilsConsole.EcranChat.Effacer">
+            <summary>Vide la zone d'affichage</summary>
+        </member>
+        <member name="M:OutilsConsole.EcranChat.LireLigne(System.String)">
+            <summary>
+            Attend que l'utilisateur tape une ligne et appuie sur Entrée (méthode BLOQUANTE).
+            Renvoie null si l'utilisateur fait Ctrl+C, ou si InterrompreSaisie() a été appelée.
+            Touches : flèches, Début, Fin, Suppr, Retour arrière, Échap (efface),
+            flèches haut/bas (historique).
+            </summary>
+        </member>
+        <member name="M:OutilsConsole.EcranChat.InterrompreSaisie">
+            <summary>
+            Débloque un LireLigne en cours (qui renvoie alors null).
+            Utile quand une autre tâche détecte la fin de la connexion.
+            </summary>
+        </member>
+        <member name="M:OutilsConsole.EcranChat.Dispose">
+            <summary>Restaure la console (curseur en bas de l'écran)</summary>
+        </member>
+        <member name="M:OutilsConsole.EcranChat.Decouper(OutilsConsole.EcranChat.Message)">
+            <summary>Découpe un message en lignes de la largeur de l'écran</summary>
+        </member>
+        <member name="M:OutilsConsole.EcranChat.Ecrire(System.Int32,System.String,System.ConsoleColor,System.Nullable{System.ConsoleColor})">
+            <summary>Écrit une ligne entière (complétée par des espaces), sans toucher la dernière colonne</summary>
+        </member>
+        <member name="M:OutilsConsole.EcranChat.RemettreCurseur">
+            <summary>Replace le curseur clignotant dans la ligne de saisie</summary>
+        </member>
+    </members>
+</doc>
